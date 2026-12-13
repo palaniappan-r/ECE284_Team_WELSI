@@ -86,7 +86,7 @@ Trained by `python -m compiler.train_examples` (defaults: 150 float + 50 QAT epo
 | `lenet32` | 3×32×32 signed (normalised) | conv3 16 /2, conv3 32 /2, conv3 32 /2, FC 512→10 | 19,640 | 150+50 | 391 | 82.07 | 67.42 | 80.90 | 80.89 | 99.98 | 848 |
 | `mlp` | 3×16×16 signed | FC 768→64 (+bias, no BN), FC 64→32 (BN1d), FC 32→10 | 51,767 | 150+50 | 333 | 57.56 | 55.01 | 56.78 | 56.78 | 100.00 | 808 |
 | `bottleneck` | 3×16×16 **unsigned** (x/255, 2×2 avg) | conv3 16 /2, conv1 8, conv3 16 /2, conv1 32, conv3 p0 32 (4×4→2×2), FC 128→10 | 13,058 | 150+50 | 210 | 73.70 | 58.16 | 70.46 | 70.46 | 100.00 | 276 |
-| VGG16-sq (reference) | 3×32×32 signed | 13 conv, FC | — | — | — | 95.71 | — | — | 95.68 | 99.36 | 158,825 |
+| VGG16-sq (reference) | 3×32×32 signed | 13 conv, FC | - | - | - | 95.71 | - | - | 95.68 | 99.36 | 158,825 |
 
 All convs are 3×3 with padding 1 unless marked (`conv1` = 1×1 p0, `p0` = padding 0); `/2` = 2×2 max-pool. The VGG row is from `software/final/requant_sweep.txt`. Preprocess CIFAR uint8 images with `models.prepare(name, x_uint8)` and load a trained model with `models.load(name)`.
 

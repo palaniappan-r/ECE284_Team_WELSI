@@ -83,7 +83,7 @@ The squeezed `features[27]` layer was retrained at 16 input and 16 output channe
 |---|---:|---:|---:|---:|---:|---:|
 | 8→8 compiled WS | 9 passes | 9 | 144 | 108 | 646 | 22.3% |
 | 8→8 compiled OS | 2 OS tiles | 0 | 16 | 192 | 564 | 25.5% |
-| 16→16 course-flow WS | 36 passes | 36 | 1,296 + 64 | — | 10,571 | 5.4% |
+| 16→16 course-flow WS | 36 passes | 36 | 1,296 + 64 | - | 10,571 | 5.4% |
 | 16→16 compiled WS | 36 passes | 36 | 288 | 360 | 2,454 | 23.5% |
 | 16→16 compiled OS | 4 OS tiles | 0 | 32 | 528 | 1,812 | 31.8% |
 | 16→16 compiled WS + requant | 36 passes | 36 | 288 | 386 | 2,488 | 23.2% |
@@ -129,7 +129,7 @@ make regress-static FULL_VIDEO=1
 
 | M width | One S per tile: accuracy | Same prediction | Worst isolated layer mismatch | Per-channel S: accuracy | Same prediction | Worst isolated layer mismatch |
 |---|---:|---:|---:|---:|---:|---:|
-| Float model | 95.71% | — | — | — | — | — |
+| Float model | 95.71% | - | - | - | - | - |
 | 8 bits | 95.68% | 98.80% | 5.90% | 95.81% | 99.21% | 1.73% |
 | 10 bits | 95.63% | 99.06% | 2.62% | 95.68% | 99.20% | 0.43% |
 | 12 bits | 95.73% | 99.24% | 1.19% | 95.67% | 99.31% | 0.11% |
@@ -159,7 +159,7 @@ software/.venv/bin/python tools/compile_model.py --m1 --mode ws,os,auto --jobs 3
 
 ## Full VGG16-sq
 
-The complete trained 4-bit VGG16 runs end to end on the unchanged core. Feature maps that exceed the 1,024-word activation region are held in host RAM. The single-program host-spill flow takes 11,282,504 cycles per image, including 157,961 WS passes and 1,024 OS tiles. At the plain corelet's 87.34 MHz Fmax, that corresponds to 129.18 ms or 7.74 images/s.
+The complete trained 4-bit VGG16 runs end to end on the unchanged core. Feature maps that exceed the 1,024-word activation region are held in host RAM. The single-program host-spill flow takes 11,282,504 cycles per image, including 157,961 WS passes and 1,024 OS tiles. The full model needs 24-bit psums. At the 75.76 MHz that one 24-bit core meets after place and route, that corresponds to 148.92 ms or 6.71 images/s. The 87.34 MHz Fmax belongs to the 16-bit Step 5 corelet and does not apply here.
 
 On the Verilated PCIe device, CIFAR-10 images 0–31 produce layer outputs and final raw sums equal to the integer reference: 72,897 checked values per image, zero mismatches, and bit-identical logits. Host-loaded words come from the device's own earlier captures rather than from reference activations.
 
@@ -172,9 +172,9 @@ Re-run on 2026-12-03 on `main` @ `620300f` after a from-scratch Verilator build:
 | Cores | Cycles per image | Speedup over one core in the same flow | Time per image | Images/s |
 |---:|---:|---:|---:|---:|
 | 1 | 11,262,153 | 1.00× | 148.66 ms at 75.76 MHz | 6.73 |
-| 2 | 5,653,311 | 1.99× | — | — |
-| 4 | 2,846,869 | 3.96× | — | — |
-| 6 | 2,186,984 | 5.15× | — | — |
+| 2 | 5,653,311 | 1.99× | - | - |
+| 4 | 2,846,869 | 3.96× | - | - |
+| 6 | 2,186,984 | 5.15× | - | - |
 | 8 | 1,439,622 | 7.82× | 18.96 ms at 75.93 MHz | 52.74 |
 
 Every layer's output map and the logits match the integer reference. On 8 cores, CIFAR-10 images 0–7 all have the same cycle count and produce predictions equal to the reference, 4-bit torch, and the labels. The block-RAM FIFO configuration used for the 8-core Quartus fit produces identical RTL cycles and outputs.

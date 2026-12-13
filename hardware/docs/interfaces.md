@@ -170,7 +170,7 @@ For REQUANT, REQUANT_MAXPOOL and MAXPOOL, `sfp_out` carries the same code zero-e
 | `M_c` | 16 bits, signed | Test accuracy 95.68% against 95.71% for the float model; 99.36% of predictions identical; worst layer, in isolation, 0.069% of codes differ (all near rounding ties). 8 to 20 bits all land within ±0.1% |
 | `B_c` | 32 bits, signed | Largest \|B_c\| at 16-bit `M_c` is 105,851,923 (28 bits) |
 | `S` | 6 bits, one per 8-channel tile (as in `sfu_params.v`) | The model uses shifts 10 to 24. A per-channel `S` (+42 bits per tile) cuts the worst-layer mismatch to 0.009% but does not change accuracy (95.69%) |
-| Internal width | max(`psum_bw` + 16, 32) + 1 bits before the shift (41 at `psum_bw` = 24); no truncation | — |
+| Internal width | max(`psum_bw` + 16, 32) + 1 bits before the shift (41 at `psum_bw` = 24); no truncation | - |
 
 The compiler computes `M_c = round(m_c·2^S)`, `B_c = round(b_c·2^S)` from the float scales and batch norm (`requant.py` header), with S the largest shift for which every constant of the tile fits. Channels that only ever produce 0 or 15 (one first-layer channel has m_c ≈ 133) get their `m_c` reduced to the smallest value that gives identical codes, so they do not force a small tile shift. Max-pool on the codes is exact, because the code is non-decreasing in the real value.
 
@@ -246,7 +246,7 @@ The WAIT bits are conveniences for hand-written and regression programs, so they
 | Mode change (`CONFIG mode=`) | unchanged: a word where corelet `quiet` holds (marked `#! quiet` and checked by `+static`), the word with the new bit, 2 idle words, nothing of the next command earlier | kept as documented, not tightened |
 | SFU constants | the last `sfu_param_wr` before a requant result at least 3 cycles before the cycle that consumes it (§7); the placement keeps 4 or more (constants before the window's reset) | `make limits` (param_hold, monitor only: a timing rule, the data does not change) |
 | Capacity | a FIFO write after the row-7 / column-7 pop of the entry 64 places back; a WS execute after the pop of the OFIFO vector 64 places back | the `+static` monitors |
-| Checks | `PSUM_CHECK` / `XMEM_CHECK` / the write-back's `CHECK_PMEM` use only an address field, so they go into an idle cycle of that port (or onto the next write of the same address, which they read before the edge) | — |
+| Checks | `PSUM_CHECK` / `XMEM_CHECK` / the write-back's `CHECK_PMEM` use only an address field, so they go into an idle cycle of that port (or onto the next write of the same address, which they read before the edge) | - |
 
 Programs with an `EXPECT_MODE_ERR 1` line (tests of the mode guard) and `--bubbles` runs keep the sequential placement. `make limits` assembles a program for each limit with that limit one cycle tighter (`--slack NAME=-1`) and requires the RTL run to fail, and the normal run to pass.
 

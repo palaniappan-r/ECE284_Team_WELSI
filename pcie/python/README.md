@@ -204,7 +204,7 @@ The cycle counts are the static schedules of `hardware/compiled/RESULTS_OS.md` m
 | `lenet16` | layer | 0–3 | PASS: 4/4 match the reference, 1,763/1,763 checks each, device = torch 4/4, 4/4 correct | 0.282 | 83 | 1.5 |
 | `mlp` | layer | 0–3 | PASS: 4/4 match the reference, 27/27 checks each, device = torch 4/4, 3/4 correct | 0.299 | 89 | 1.7 |
 | `bottleneck` | final | 0–1 | PASS: 2/2 match the reference, 947/947 checks each | 0.262 | 77 | 1.6 |
-| `welsi.play` | — | `lenet16` layer program | PASS, 19,099 cycles, 880 xmem checks exact, 0 unverifiable | — | — | — |
+| `welsi.play` | - | `lenet16` layer program | PASS, 19,099 cycles, 880 xmem checks exact, 0 unverifiable | - | - | - |
 | `lenet32` | layer | 0–2 | PASS: 3/3 match the reference, 8,323/8,323 checks each, 3/3 correct; a 1.7 MB program the driver splits into 7 jobs | 1.537 | 445 | 3.8 |
 | `lenet16` | none | 0–31 | PASS: 32/32 bit-identical logits, device = torch 32/32, 27/32 correct | 0.274 | 83 | 0.5 |
 

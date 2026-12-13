@@ -72,7 +72,7 @@ These runs were made during development. Only the three marked in **Reproduce** 
 | `psum_kij.npy` | 9×8×6×6 | per-kernel-tap partial sums (for debugging stages 4–5) |
 | `psum_int.npy` / `psum_relu_int.npy` | 8×4×4 | accumulated psum before/after ReLU (the expected SFU output) |
 | `psum_recovered.npy`, `next_in_float.npy` | 8×4×4 | float check: identical (error 0) |
-| `scales.json` | — | s_x, s_w, layouts, checkpoint SHA-256 |
+| `scales.json` | - | s_x, s_w, layouts, checkpoint SHA-256 |
 
 The RTL uses the full 4-bit two's-complement weight range [-8, 7]. Unsigned activations in the range 0–15 are zero-extended before the signed multiply. The worst-case squeezed-layer psum is 8640, which fits in 16 bits.
 

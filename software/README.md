@@ -22,7 +22,7 @@ uv run pytest -q     # 35 tests: 4-bit compliance, LSQ gradients, integer equiva
 | 1 | `teacher_wrn28_10` | WideResNet-28-10, full precision, 200 ep. **Training-only teacher; not part of the delivered model.** | ~97.4% |
 | 2 | `fp_sq_lr05` | Squeezed VGG16, full precision, 300 ep (AutoAugment + Cutout + EMA) | ~95.7% |
 | 3 | `qat_wrnkd_a10` | 4-bit LSQ QAT from stage 2: MSE-calibrated steps, distillation from stage 1 (T=4, pure KD), 300 ep, bf16 then FP32 for the last 15 | 95.71% (EMA) |
-| 4 | export | EMA weights → `final/vgg16_sq_4b.pt`; exact eval; psum check; hardware vectors → `../hardware/model_export/` | — |
+| 4 | export | EMA weights → `final/vgg16_sq_4b.pt`; exact eval; psum check; hardware vectors → `../hardware/model_export/` | - |
 
 Each run writes `runs/<name>/`: `args.json` (the exact arguments), `log.csv` (per-epoch metrics), `last.pt`, `best.pt` and `summary.json` (final-epoch accuracies). Report `last_*_exact` from `summary.json`. `best.pt` is selected on the test set, so its accuracy is optimistically biased.
 
